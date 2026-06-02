@@ -198,6 +198,25 @@ const uniqueFeatures = [
   "SSH Remote Edit — sftp:// URI with SSH auth dialog, Phase 2 adds write-back and credential caching",
   "File Weather Report — Ctrl+Shift+W file health dashboard with complexity, encoding, and anomaly scores",
   "Clipboard Intelligence — 10 format detectors auto-identify clipboard content type (JSON, XML, SQL, CSV, base64, hex, URL, path, regex, timestamp)",
+  "Universal Encoding — open AND losslessly save the full Notepad/Vim/Notepad++ codepage set with byte-identical round-trip and a Notepad++-style grouped encoding picker",
+];
+
+// v2.76.0 Universal Encoding — shipped encoding set, grouped Notepad++-style
+const encodingGroups: { group: string; encodings: string }[] = [
+  { group: "Western", encodings: "Windows-1252, ISO-8859-1, ISO-8859-15" },
+  { group: "Central European", encodings: "Windows-1250, ISO-8859-2" },
+  { group: "Cyrillic", encodings: "Windows-1251, KOI8-R, OEM-866, ISO-8859-5" },
+  { group: "Baltic", encodings: "Windows-1257" },
+  { group: "Greek", encodings: "Windows-1253" },
+  { group: "Turkish", encodings: "Windows-1254" },
+  { group: "Hebrew", encodings: "Windows-1255" },
+  { group: "Arabic", encodings: "Windows-1256" },
+  { group: "Thai", encodings: "874" },
+  { group: "Vietnamese", encodings: "Windows-1258" },
+  { group: "CJK", encodings: "Shift-JIS (932), GBK (936), GB18030 (54936), Big5 (950), EUC-KR (949)" },
+  { group: "DOS/OEM", encodings: "437, 850" },
+  { group: "Mac", encodings: "Mac Roman" },
+  { group: "Unicode", encodings: "UTF-8 (BOM/no-BOM), UTF-16 LE/BE (BOM/no-BOM), UTF-32 LE/BE (BOM/no-BOM, true decode)" },
 ];
 
 export default function FeaturesPage() {
@@ -215,6 +234,75 @@ export default function FeaturesPage() {
           A comprehensive text editor in 843KB — with zero external dependencies, 6 lens plugins, and 110 commands.
         </Typography>
       </Container>
+
+      {/* Universal Encoding — v2.76.0 */}
+      <Box sx={{ py: { xs: 4, md: 8 }, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+        <Container maxWidth="md">
+          <Box sx={{ textAlign: "center", mb: 4 }}>
+            <Chip label="New in v2.76.0" sx={{ mb: 2, bgcolor: "rgba(0,120,212,0.15)", color: "#0078D4", borderColor: "#0078D4", fontWeight: 600 }} variant="outlined" />
+            <Typography variant="h2" sx={{ fontSize: { xs: "1.8rem", md: "2.5rem" }, mb: 1 }}>
+              Universal Encoding — open any language, save losslessly
+            </Typography>
+            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 720, mx: "auto" }}>
+              SpeedPad now opens <strong>and losslessly saves</strong> the full Notepad / Vim / Notepad++ encoding
+              set. Every round-trip is <strong>byte-identical</strong> — no data loss, no silent re-mapping — and a
+              Notepad++-style grouped encoding picker lets you choose the exact codepage in one click.
+            </Typography>
+          </Box>
+
+          <Grid container spacing={3} sx={{ mb: 4 }}>
+            {[
+              {
+                label: "Lossless Round-Trip",
+                desc: "Open a file in any supported codepage, edit it, and save — the bytes you didn't touch come back byte-identical. No data loss.",
+                color: "#0078D4",
+              },
+              {
+                label: "Save in Any Codepage",
+                desc: "Not just decode — SpeedPad writes back the full Notepad/Vim/Notepad++ encoding set, including DOS/OEM and legacy single-byte pages.",
+                color: "#4CAF50",
+              },
+              {
+                label: "Notepad++-Style Picker",
+                desc: "A grouped encoding menu — Western, Cyrillic, CJK, Unicode, and more — mirrors the Notepad++ layout you already know.",
+                color: "#FF9800",
+              },
+            ].map((f) => (
+              <Grid key={f.label} size={{ xs: 12, sm: 4 }}>
+                <Paper sx={{ p: 3, bgcolor: "background.paper", height: "100%", borderLeft: `3px solid ${f.color}` }}>
+                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 1, color: f.color }}>{f.label}</Typography>
+                  <Typography variant="body2" color="text.secondary">{f.desc}</Typography>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
+
+          <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, textAlign: "center" }}>
+            Supported Encodings
+          </Typography>
+          <TableContainer component={Paper} elevation={0} sx={{ bgcolor: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  <TableCell sx={{ fontWeight: 700, width: "28%" }}>Group</TableCell>
+                  <TableCell sx={{ fontWeight: 700 }}>Encodings</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {encodingGroups.map((row) => (
+                  <TableRow key={row.group} sx={{ "&:last-child td": { borderBottom: 0 } }}>
+                    <TableCell sx={{ color: "primary.light", fontWeight: 600 }}>{row.group}</TableCell>
+                    <TableCell sx={{ color: "text.secondary", fontFamily: "monospace", fontSize: "0.8rem" }}>{row.encodings}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 2, textAlign: "center" }}>
+            Unicode includes UTF-8, UTF-16 LE/BE, and UTF-32 LE/BE — each with and without BOM, with true UTF-32 decode.
+          </Typography>
+        </Container>
+      </Box>
 
       {/* Ops Critical — F60/F61/F63 Trio */}
       <Box sx={{ bgcolor: "background.paper", py: { xs: 4, md: 8 } }}>

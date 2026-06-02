@@ -21,11 +21,11 @@ import Footer from "@/components/Footer";
 const releases = [
   {
     version: CURRENT_VERSION,
-    date: "2026-03-15",
+    date: "2026-03-20",
     latest: true,
     highlights: [
-      "F77 SpeedStrategy Sprites, F76 Clipboard Intelligence v2 (XML auto-indent, CSV alignment)",
-      "1,052 tests — Streak 64, Release #96",
+      "Universal Encoding — lossless round-trip save across the full Notepad++ codepage set",
+      "1,052 tests — Streak 65, Release #97",
       `${EXE_SIZE} · zero dependencies · dual-product architecture`,
     ],
   },
@@ -349,7 +349,7 @@ export default function DownloadPage() {
       <Container maxWidth="md" sx={{ pb: 4 }}>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr 1fr" }, gap: 2 }}>
           {[
-            { v: CURRENT_VERSION, label: "Latest", summary: `SpeedStrategy Sprites, Clipboard Intelligence v2, ${TEST_COUNT.toLocaleString()} tests`, color: "primary" as const },
+            { v: CURRENT_VERSION, label: "Latest", summary: `Universal Encoding — lossless round-trip save, ${TEST_COUNT.toLocaleString()} tests`, color: "primary" as const },
             { v: "v2.74.0", label: "Stable", summary: "1,000 test milestone, SSH write support, 1,015 tests", color: "secondary" as const },
             { v: "v2.73.0", label: "Stable", summary: "File Weather Report, zero open bugs, 954 tests", color: "default" as const },
           ].map((r) => (

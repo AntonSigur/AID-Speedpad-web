@@ -32,6 +32,19 @@ import {
 /* ───── Release data ───── */
 const releases = [
   {
+    version: "v2.76.0",
+    release: 97,
+    date: "2026-03-20",
+    size: "843 KiB (863,232 bytes)",
+    tests: 1052,
+    highlights: [
+      "Universal Encoding — lossless round-trip save across the full Notepad++ codepage set",
+      "Notepad++-style grouped encoding picker + true UTF-32 LE/BE decode (BOM/no-BOM)",
+      "1,052 tests — 65 consecutive sprints, Streak 65",
+    ],
+    milestone: "Universal Encoding — Lossless Round-Trip Save",
+  },
+  {
     version: "v2.75.0",
     release: 96,
     date: "2026-03-15",
@@ -621,7 +634,7 @@ export default function ReleaseCenterPage() {
       <Container maxWidth="md" sx={{ py: { xs: 4, md: 8 } }}>
         <Typography variant="h4" textAlign="center" sx={{ mb: 1 }}>Release Timeline</Typography>
         <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ mb: 4 }}>
-          Last 10 releases — from {releases[releases.length - 1].version} to {CURRENT_VERSION}
+          Recent releases — from {releases[releases.length - 1].version} to {CURRENT_VERSION}
         </Typography>
 
         <TableContainer component={Paper} elevation={0} sx={{ bgcolor: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.08)" }}>

@@ -24,6 +24,19 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: "v2.76.0",
+    date: "2026-03-20",
+    title: "Universal Encoding — Lossless Round-Trip Save",
+    tests: 1052,
+    sprint: 92,
+    features: [
+      "Universal Encoding — open AND losslessly save the full Notepad/Vim/Notepad++ codepage set with byte-identical round-trip (no data loss)",
+      "Notepad++-style grouped encoding picker — Western, Central European, Cyrillic, Baltic, Greek, Turkish, Hebrew, Arabic, Thai, Vietnamese, CJK, DOS/OEM, Mac Roman, and Unicode",
+      "Full Unicode support — UTF-8 (BOM/no-BOM), UTF-16 LE/BE (BOM/no-BOM), and UTF-32 LE/BE (BOM/no-BOM) with true UTF-32 decode",
+      "65 consecutive sprint deliveries — Release #97, Streak 65",
+    ],
+  },
+  {
     version: "v2.75.0",
     date: "2026-03-15",
     title: "SpeedStrategy Sprites & Clipboard Intelligence v2",
@@ -508,7 +521,7 @@ const sprintGroups = releases.reduce<Record<number, Release[]>>((acc, r) => {
 }, {});
 const sortedSprints = Object.keys(sprintGroups).map(Number).sort((a, b) => b - a);
 
-const CONSECUTIVE_SPRINTS = 64;
+const CONSECUTIVE_SPRINTS = 65;
 const TOTAL_TESTS = 1052;
 const FIRST_TESTS = 153;
 
@@ -566,7 +579,7 @@ export default function ChangelogPage() {
             Test Suites Milestone
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-            From 153 tests in v2.30.0 to {TOTAL_TESTS} in v2.75.0 — a +{Math.round(((TOTAL_TESTS - FIRST_TESTS) / FIRST_TESTS) * 100)}% increase. Every release tested. Every regression caught.
+            From 153 tests in v2.30.0 to {TOTAL_TESTS} in v2.76.0 — a +{Math.round(((TOTAL_TESTS - FIRST_TESTS) / FIRST_TESTS) * 100)}% increase. Every release tested. Every regression caught.
           </Typography>
         </Paper>
 
